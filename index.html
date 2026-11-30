@@ -2519,7 +2519,7 @@ if (location.hash === "#verse" || location.hash === "#wardi") showView("wardi");
   lines.forEach(function(l,i){ctx.fillText(l,W/2,y+i*lh)});
   ctx.font="44px "+fam;ctx.fillStyle="#e9d9ae";ctx.fillText("سورة "+surahName(sel.s)+" — الآية "+ar(sel.a),W/2,H-250);
   ctx.font="700 40px "+fam;ctx.fillStyle="#fdf9ec";ctx.fillText("نور القرآن",W/2,H-160);
-  ctx.font="30px "+fam;ctx.fillStyle="#cfdcc9";ctx.fillText("noor-alquran-abdoadel.netlify.app",W/2,H-110);
+  ctx.font="30px "+fam;ctx.fillStyle="#cfdcc9";ctx.fillText("noor-alquran-abdoadel.github.io",W/2,H-110);
   cv.toBlob(function(b){if(!b){tst("تعذّر إنشاء الصورة");return}var f=new File([b],"ayah-"+sel.s+"-"+sel.a+".png",{type:"image/png"});
    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"نور القرآن"}).catch(function(){})}
    else{var u=URL.createObjectURL(b);var a=document.createElement("a");a.href=u;a.download=f.name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1500);tst("تم حفظ الصورة")}},"image/png")}
