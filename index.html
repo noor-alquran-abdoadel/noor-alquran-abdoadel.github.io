@@ -223,6 +223,9 @@ footer .sig{font-family:"Scheherazade New","Noto Naskh Arabic","Geeza Pro","Trad
 footer .heart{color:var(--danger)}
 .kbd-note{font-size:12.5px;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.starBtn{background:none;border:none;font-size:34px;color:var(--gold);cursor:pointer;min-width:44px;min-height:44px;padding:2px;line-height:1}
+#fbComment{width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:15px;resize:vertical}
+#fbHoney{position:absolute;inset-inline-start:-9999px;opacity:0;height:0;width:0}
 </style>
 <script data-goatcounter="https://noor-alquran-abdoadel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -323,6 +326,17 @@ footer .heart{color:var(--danger)}
         <button class="btn sm" id="fontMinus" aria-label="تصغير الخط">أ−</button>
         <button class="btn sm" id="fontPlus" aria-label="تكبير الخط">أ+</button>
       </div>
+      <details id="verseJump" style="margin-top:12px">
+        <summary style="cursor:pointer;color:var(--accent);font-weight:700">انتقل إلى آية</summary>
+        <form id="verseJumpForm" novalidate style="margin-top:10px">
+          <label for="verseJumpNumber" class="small muted">رقم الآية <span id="verseJumpRange"></span></label>
+          <div class="row" style="justify-content:flex-start;flex-wrap:wrap;gap:8px;margin-top:6px">
+            <input id="verseJumpNumber" class="btn sm" style="width:110px;min-height:44px;text-align:start" inputmode="numeric" maxlength="6" autocomplete="off" aria-describedby="verseJumpRange verseJumpError" />
+            <button type="submit" class="btn primary sm" style="min-height:44px">اذهب للآية</button>
+          </div>
+          <p id="verseJumpError" class="small" role="status" style="margin:5px 0 0" hidden></p>
+        </form>
+      </details>
       <div class="sleep-reader" id="sleepBoxReader">
         <div class="sleep-title" style="font-size:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg> مؤقت النوم — إيقاف التلاوة تلقائيًا</div>
         <div class="sleep-chips" role="group" aria-label="مؤقت النوم للتلاوة">
@@ -534,7 +548,23 @@ footer .heart{color:var(--danger)}
       <div style="font-family:'Scheherazade New','Noto Naskh Arabic','Geeza Pro',serif;font-size:26px;font-weight:700;color:var(--accent)">نور القرآن</div>
       <p class="small muted" style="margin:4px 0">إذاعة القرآن الكريم والمصحف كاملًا برواية حفص،<br/>بواجهة بسيطة ومريحة للعين.</p>
       <p class="small" style="margin:6px 0 0">صُنع بـ <span class="heart">♥</span> بواسطة <b>عبدالرحمن عادل</b></p>
-      <p class="small muted" style="margin:4px 0 0">إصدار التطبيق: <b style="color:var(--ink)">١٤</b> — إن كان على هاتفك ملف أقدم بنفس الاسم «quran-app.html»، احذفه وافتح هذا الملف الجديد حتى لا تفتح النسخة القديمة بالخطأ.</p>
+      <p class="small muted" style="margin:4px 0 0">إصدار التطبيق: <b style="color:var(--ink)">١٥</b> — إن كان على هاتفك ملف أقدم بنفس الاسم «quran-app.html»، احذفه وافتح هذا الملف الجديد حتى لا تفتح النسخة القديمة بالخطأ.</p>
+    </div>
+
+    <div class="card" id="feedbackCard">
+      <b style="font-size:17px">قيّم نور القرآن</b>
+      <div id="starRow" role="radiogroup" aria-label="تقييم التطبيق بالنجوم" style="display:flex;gap:2px;justify-content:center;margin:8px 0 2px">
+        <button type="button" class="starBtn" data-v="1" role="radio" aria-checked="false" aria-label="نجمة واحدة">☆</button>
+        <button type="button" class="starBtn" data-v="2" role="radio" aria-checked="false" aria-label="نجمتان">☆</button>
+        <button type="button" class="starBtn" data-v="3" role="radio" aria-checked="false" aria-label="ثلاث نجوم">☆</button>
+        <button type="button" class="starBtn" data-v="4" role="radio" aria-checked="false" aria-label="أربع نجوم">☆</button>
+        <button type="button" class="starBtn" data-v="5" role="radio" aria-checked="false" aria-label="خمس نجوم">☆</button>
+      </div>
+      <textarea id="fbComment" rows="3" maxlength="500" placeholder="اكتب تعليقك هنا (اختياري)" aria-label="تعليقك على التطبيق"></textarea>
+      <input type="text" id="fbHoney" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button class="btn primary" id="fbSend" style="margin-top:10px">إرسال التقييم</button>
+      <p class="small" id="fbMsg" role="status" style="margin:8px 0 0" hidden></p>
+      <p class="small muted" style="margin:8px 0 0">تقييمك مجهول تمامًا: لا نجمع اسمًا ولا بريدًا ولا أي بيانات شخصية، ويصلنا عدد النجوم والتعليق فقط.</p>
     </div>
   </section>
 
@@ -792,7 +822,9 @@ var $ = function (id) {
 var radioAudio = $("radioAudio"),
   quranAudio = $("quranAudio");
 var IS_FILE = location.protocol !== "http:" && location.protocol !== "https:";
-var APP_VERSION = "17";
+var APP_VERSION = "18";
+var SUPA_URL = "https://wyhedwctruetmoeqcuxq.supabase.co";
+var SUPA_ANON = "sb_publishable_PFOdI31fYRbzwhvpHXrIHg_JJ2uyM3k";
 function toAr(n) {
   return String(n).replace(/\d/g, function (d) {
     return "٠١٢٣٤٥٦٧٨٩"[+d];
@@ -1053,6 +1085,80 @@ function updateContinue() {
 $("continueBtn").addEventListener("click", function () {
   if (state.lastRead) openReader(state.lastRead.s, state.lastRead.a);
 });
+var fbRating = 0;
+function fbPaintStars() {
+  document.querySelectorAll(".starBtn").forEach(function (x) {
+    var on = Number(x.getAttribute("data-v")) <= fbRating;
+    x.textContent = on ? "\u2605" : "\u2606";
+    x.setAttribute("aria-checked", on && Number(x.getAttribute("data-v")) === fbRating ? "true" : "false");
+  });
+}
+document.querySelectorAll(".starBtn").forEach(function (b) {
+  b.addEventListener("click", function () {
+    fbRating = Number(b.getAttribute("data-v"));
+    fbPaintStars();
+  });
+});
+$("fbSend").addEventListener("click", function () {
+  var msg = $("fbMsg");
+  msg.style.color = "var(--ink)";
+  if ($("fbHoney").value) {
+    msg.textContent = "شكرًا! وصل تقييمك.";
+    msg.hidden = false;
+    return;
+  }
+  var comment = $("fbComment").value.trim();
+  if (!fbRating && !comment) {
+    msg.textContent = "اختر عدد النجوم أو اكتب تعليقًا أولًا.";
+    msg.hidden = false;
+    return;
+  }
+  var btn = $("fbSend");
+  btn.disabled = true;
+  msg.hidden = true;
+  fetch(SUPA_URL + "/rest/v1/feedback", {
+    method: "POST",
+    headers: {
+      "apikey": SUPA_ANON,
+      "Authorization": "Bearer " + SUPA_ANON,
+      "Content-Type": "application/json",
+      "Prefer": "return=minimal"
+    },
+    body: JSON.stringify({ rating: fbRating || null, comment: comment || null })
+  }).then(function (res) {
+    if (!res.ok) throw new Error("send failed");
+    msg.textContent = "شكرًا! وصل تقييمك" + (comment ? " وتعليقك" : "") + ".";
+    fbRating = 0;
+    fbPaintStars();
+    $("fbComment").value = "";
+  }).catch(function () {
+    msg.textContent = "تعذّر الإرسال — تحتاج اتصالًا بالإنترنت. حاول مرة أخرى.";
+    msg.style.color = "var(--danger)";
+  }).finally(function () {
+    msg.hidden = false;
+    btn.disabled = false;
+  });
+});
+$("verseJumpForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+  var input = $("verseJumpNumber"), error = $("verseJumpError");
+  var surah = state.surah && SURAHS[state.surah - 1];
+  if (!surah) return;
+  var raw = input.value.trim().replace(/[٠-٩۰-۹]/g, function (digit) {
+    var code = digit.charCodeAt(0);
+    return String(code >= 1776 ? code - 1776 : code - 1632);
+  });
+  var number = /^[0-9]+$/.test(raw) ? Number(raw) : 0;
+  if (number < 1 || number > surah.ayahs) {
+    input.setAttribute("aria-invalid", "true");
+    error.textContent = "اكتب رقم آية من ١ إلى " + toAr(surah.ayahs) + ".";
+    error.hidden = false;
+    input.focus();
+    return;
+  }
+  $("verseJump").open = false;
+  openReader(surah.n, number);
+});
 function openReader(n, ayah) {
   showView("reader");
   state.surah = n;
@@ -1060,6 +1166,11 @@ function openReader(n, ayah) {
   $("ayahBar").classList.remove("show");
   refreshReciterOptions();
   var s = SURAHS[n - 1];
+  $("verseJump").open = false;
+  $("verseJumpNumber").value = "";
+  $("verseJumpNumber").removeAttribute("aria-invalid");
+  $("verseJumpError").hidden = true;
+  $("verseJumpRange").textContent = "(١ إلى " + toAr(s.ayahs) + ")";
   $("readerTitle").textContent = "سورة " + s.name;
   $("readerMeta").textContent = s.type + " • آياتها " + toAr(s.ayahs) + " • ترتيبها " + toAr(n);
   $("markDoneBtn").textContent = state.done[n] ? "تمت قراءتها ✓" : "أتممت السورة ✓";
