@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.abdoadel.noorquran",
+      "sha256_cert_fingerprints": ["1F:BB:50:B3:EF:4C:87:CF:0E:14:CB:0C:E9:C8:D7:B9:F2:E1:22:FA:7D:B1:4A:A4:D1:31:28:DC:51:C7:E8:0E"]
+    }
+  }
+]
